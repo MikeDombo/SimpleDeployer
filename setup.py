@@ -7,12 +7,13 @@ with open(path.join(this_directory, 'README.md'), encoding='utf-8') as f:
 
 setup(
     name="SimpleDeployer",
-    version="1.2.0",
+    version="1.2.1",
     url="https://github.com/mikedombo/simpledeployer",
     license="BSD-3-Clause",
     author="Michael Dombrowski",
     entry_points={"console_scripts": ["simpledeployer=deployer.deployer:main"]},
-    install_requires=["gitpython>=2.1.11", "pyyaml>=5.1", "click>=7.0"],
+    python_requires=">=3.8",
+    install_requires=["gitpython>=3.2.1", "pyyaml>=5.1", "click>=7.0"],
     packages=find_packages(),
     author_email="michael@mikedombrowski.com",
     description="Dead simple deployment system",

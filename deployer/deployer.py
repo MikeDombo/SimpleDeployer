@@ -26,7 +26,7 @@ state_path = Path.joinpath(config_path, "state")
               help="Should automatically create config file if it doesn't already exist. "
                    "Default is to automatically create.")
 @click.option("-f", "--file", default=config_file, type=click.Path(exists=False, file_okay=True, dir_okay=False,
-                                                                   writable=True, readable=True, resolve_path=True),
+                                                                   readable=True, resolve_path=True),
               help="Config file to use or create")
 @click.option("--prompt", default=False, is_flag=True, help="Ask before running on each configured repository")
 @click.option("-v", "--verbose", default=False, is_flag=True)
@@ -37,8 +37,12 @@ def main(create, file, prompt, verbose):
         with open(str(file), 'r') as cfg:
             run(yaml.safe_load(cfg), prompt, verbose)
     elif create:
-        config_path.mkdir(parents=True, exist_ok=True)
-        with open(str(file), 'w') as cfg:
+        try:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            cfg = open(str(file), 'w')
+        except OSError as e:
+            raise click.FileError(str(file), hint=f"unable to create example config file: {e}")
+        with cfg:
             print(f"Creating example config file at {file}")
             yaml.safe_dump({"definitions": [
                 {"repository": "https://github.com...",

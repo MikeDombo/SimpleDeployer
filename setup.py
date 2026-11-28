@@ -7,7 +7,7 @@ with open(path.join(this_directory, 'README.md'), encoding='utf-8') as f:
 
 setup(
     name="SimpleDeployer",
-    version="1.1.0",
+    version="1.2.0",
     url="https://github.com/mikedombo/simpledeployer",
     license="BSD-3-Clause",
     author="Michael Dombrowski",
